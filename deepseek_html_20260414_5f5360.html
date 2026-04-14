@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Readocracy | HUMSS Educational Platform – Philippine Politics and Governance</title>
+  <!-- Font Awesome 6 (professional icons, no emojis) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FEFAF2;
+      color: #1E2A2C;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1E4A5F 0%, #2B7A62 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1E4A5F;
+      letter-spacing: -0.01em;
+      margin: 0 0 1rem 0;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1E4A5F;
+      margin-bottom: 0.75rem;
+    }
+
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid #E9E0D2;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #2B7A62;
+      color: white;
+      font-weight: 600;
+      padding: 10px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.2s ease;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #2B7A62;
+      color: #2B7A62;
+    }
+
+    .btn-outline:hover {
+      background: #2B7A62;
+      color: white;
+    }
+
+    .btn:hover {
+      background-color: #1E5A48;
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 56px 0 32px;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-badge {
+      background: #E3F0EB;
+      color: #1E5A48;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #2D4E52;
+      margin: 20px 0 28px;
+      max-width: 560px;
+    }
+
+    .hero-card {
+      flex: 0.85;
+      background: white;
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+      border: 1px solid #F0E7DB;
+    }
+
+    /* two column challenge */
+    .two-col-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin: 28px 0 20px;
+    }
+
+    .challenge-card, .solution-card {
+      flex: 1;
+      background: white;
+      border-radius: 32px;
+      padding: 32px;
+      border: 1px solid #EEE6DB;
+    }
+
+    .solution-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 24px 0 12px;
+    }
+
+    .step {
+      background: #F2F7F2;
+      border-radius: 60px;
+      padding: 10px 20px;
+      font-weight: 700;
+      color: #2B7A62;
+    }
+
+    /* topics grid */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin: 32px 0;
+    }
+
+    .topic-card {
+      background: white;
+      border-radius: 28px;
+      padding: 18px;
+      text-align: center;
+      font-weight: 600;
+      border: 1px solid #E6DDCF;
+      transition: 0.2s;
+    }
+
+    /* course cards */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin: 36px 0;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid #EDE5D8;
+    }
+
+    .course-img {
+      height: 130px;
+      background: linear-gradient(145deg, #DAE9E2, #C2DDD0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      color: #1E4A5F;
+    }
+
+    .course-body {
+      padding: 20px;
+    }
+
+    /* interactive game panels */
+    .game-panel {
+      background: #FFFFFF;
+      border-radius: 32px;
+      padding: 28px;
+      margin: 28px 0;
+      border: 1px solid #E9E0D2;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+    }
+
+    .quiz-option {
+      background: #F9F5EC;
+      margin: 12px 0;
+      padding: 12px 20px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.1s;
+      border: 1px solid #E2D8CA;
+    }
+
+    .quiz-option:hover {
+      background: #E9E0D2;
+    }
+
+    .selected {
+      background: #2B7A62;
+      color: white;
+      border-color: #2B7A62;
+    }
+
+    .feedback {
+      margin-top: 20px;
+      font-weight: 500;
+    }
+
+    .scramble-area {
+      background: #F4F1EA;
+      padding: 24px;
+      border-radius: 28px;
+      text-align: center;
+    }
+
+    .scrambled-word {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      background: white;
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 60px;
+      margin: 12px 0;
+      font-family: monospace;
+    }
+
+    input {
+      padding: 12px 18px;
+      border-radius: 60px;
+      border: 1px solid #CCC5B5;
+      font-size: 1rem;
+      width: 240px;
+      margin: 8px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 32px 0;
+    }
+
+    .info-card {
+      flex: 1;
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      border: 1px solid #E9E0D2;
+    }
+
+    footer {
+      background: #1C2E2B;
+      color: #CDDCD7;
+      padding: 48px 0 28px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 780px) {
+      h1 { font-size: 2.2rem; }
+      .section { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">FROM READING TO UNDERSTANDING</div>
+      <h1>A guided learning platform that helps HUMSS students understand Philippine Politics and Governance</h1>
+      <p>Readocracy transforms complex Social Science readings into manageable learning experiences through previewing, vocabulary mapping, chunk reading, concept mapping, and structured reflection.</p>
+      <div class="btn-group">
+        <a href="#" class="btn" id="exploreModulesBtn">Explore Modules</a>
+        <a href="#" class="btn btn-outline" id="startLearningBtn">Start Learning</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div style="font-weight:800; font-size:1.2rem; color:#1E4A5F;"><i class="fas fa-book-open"></i> Structured reading strategies</div>
+      <div style="display: flex; gap: 24px; margin: 20px 0;">
+        <span><i class="fas fa-check-circle"></i> 5-step method</span>
+        <span><i class="fas fa-layer-group"></i> 14+ modules</span>
+      </div>
+      <div style="border-top: 1px solid #EFE5D8; padding-top: 16px;"><i class="fas fa-graduation-cap"></i> Designed for HUMSS · SHS Curriculum-aligned</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="two-col-grid">
+    <div class="challenge-card">
+      <h3><i class="fas fa-exclamation-triangle"></i> The Challenge Students Face</h3>
+      <p>Many students find Social Science readings difficult to understand because the texts are long, dense, and filled with unfamiliar political concepts. Without proper guidance, learners may struggle to identify key ideas, connect concepts, and fully understand the lessons presented in academic materials.</p>
+      <p style="margin-top: 16px;">This challenge is especially evident in subjects like <strong>Philippine Politics and Governance</strong>, where students are expected to analyze political ideas, institutions, and historical developments through complex readings.</p>
+    </div>
+    <div class="solution-card">
+      <h3><i class="fas fa-lightbulb"></i> Our Solution</h3>
+      <p>Readocracy breaks readings into guided steps:</p>
+      <div class="solution-steps">
+        <div class="step">Preview</div>
+        <div class="step">Vocabulary</div>
+        <div class="step">Chunk Reading</div>
+        <div class="step">Reflection</div>
+      </div>
+      <p style="margin-top: 24px;">Interactive modules, concept mapping, and guided questions transform difficult texts into an active learning journey.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOPICS TO EXPLORE -->
+<div class="container section">
+  <h2><i class="fas fa-landmark"></i> Topics to Explore</h2>
+  <div class="topics-grid">
+    <div class="topic-card">Politics and Governance</div>
+    <div class="topic-card">Political Ideologies</div>
+    <div class="topic-card">Power and Authority</div>
+    <div class="topic-card">Philippine Government</div>
+    <div class="topic-card">State and Nation</div>
+    <div class="topic-card">Democracy and Participation</div>
+    <div class="topic-card">Local Governance</div>
+    <div class="topic-card">Elections and Citizenship</div>
+  </div>
+</div>
+
+<!-- EXPANDED INFORMATIONAL CONTENT (professional depth) -->
+<div class="container">
+  <div class="info-row">
+    <div class="info-card">
+      <h3><i class="fas fa-balance-scale"></i> Three Branches of Philippine Government</h3>
+      <p><strong>Executive:</strong> Led by the President, implements laws. <strong>Legislative:</strong> Congress (Senate & House) creates laws. <strong>Judicial:</strong> Supreme Court interprets laws and ensures justice. Separation of powers prevents abuse.</p>
+    </div>
+    <div class="info-card">
+      <h3><i class="fas fa-vote-yea"></i> Electoral System & Democracy</h3>
+      <p>The Philippines follows a democratic and republican system. Regular elections, participatory governance, and citizen engagement are pillars. The 1987 Constitution ensures checks and balances.</p>
+    </div>
+    <div class="info-card">
+      <h3><i class="fas fa-handshake"></i> Core Principles of Good Governance</h3>
+      <p>Transparency, accountability, rule of law, responsiveness, and consensus-oriented. These principles guide public administration and anti-corruption efforts.</p>
+    </div>
+  </div>
+</div>
+
+<!-- INTERACTIVE QUIZ (8 items) -->
+<div class="container section">
+  <h2><i class="fas fa-question-circle"></i> Knowledge Check: Philippine Politics Quiz</h2>
+  <div class="game-panel" id="quizContainer">
+    <div id="quizArea"></div>
+    <button class="btn" id="submitQuiz">Submit Answers</button>
+    <div id="quizFeedback" class="feedback" style="margin-top: 20px;"></div>
+  </div>
+</div>
+
+<!-- WORD SCRAMBLE GAME (6 terms) -->
+<div class="container">
+  <h2><i class="fas fa-puzzle-piece"></i> Word Scramble: Political Terms</h2>
+  <div class="game-panel">
+    <div class="scramble-area">
+      <div><i class="fas fa-random"></i> Unscramble the political term</div>
+      <div class="scrambled-word" id="scrambledWordDisplay">--------</div>
+      <input type="text" id="scrambleInput" placeholder="Type your answer">
+      <button class="btn" id="checkScramble">Check</button>
+      <button class="btn btn-outline" id="nextScramble">Next Term</button>
+      <div id="scrambleMessage" class="feedback"></div>
+      <div>Score: <span id="scrambleScore">0</span> / <span id="totalScrambleCount">6</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VOCABULARY BUILDER: DEFINITION MATCHING (6 items) -->
+<div class="container section">
+  <h2><i class="fas fa-graduation-cap"></i> Vocabulary Builder: Match the Term</h2>
+  <div class="game-panel">
+    <div id="vocabGameArea">
+      <p id="vocabDefinition" style="font-size:1.2rem; font-weight:500;"></p>
+      <div id="vocabOptions" style="display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0;"></div>
+      <button class="btn" id="nextVocab">Next Term</button>
+      <div id="vocabFeedback" class="feedback"></div>
+      <div>Progress: <span id="vocabProgress">0</span> / <span id="totalVocabCount">6</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADDITIONAL LEARNING RESOURCES AND STUDY MODULES -->
+<div class="container section">
+  <h2><i class="fas fa-book"></i> Study Modules & Learning Resources</h2>
+  <div class="course-grid">
+    <div class="course-card"><div class="course-img"><i class="fas fa-university"></i></div><div class="course-body"><h3>Politics and Governance</h3><div class="author-name">Core Module</div><a href="#" class="btn" style="padding:6px 20px;">Access</a></div></div>
+    <div class="course-card"><div class="course-img"><i class="fas fa-flag-checkered"></i></div><div class="course-body"><h3>Political Ideologies</h3><div class="author-name">Comparative Analysis</div><a href="#" class="btn" style="padding:6px 20px;">Access</a></div></div>
+    <div class="course-card"><div class="course-img"><i class="fas fa-gavel"></i></div><div class="course-body"><h3>Philippine Constitution</h3><div class="author-name">1987 Constitution</div><a href="#" class="btn" style="padding:6px 20px;">Access</a></div></div>
+    <div class="course-card"><div class="course-img"><i class="fas fa-users"></i></div><div class="course-body"><h3>Citizenship & Participation</h3><div class="author-name">Civic Engagement</div><a href="#" class="btn" style="padding:6px 20px;">Access</a></div></div>
+  </div>
+</div>
+
+<!-- MODULE PREVIEW (professional) -->
+<div class="container">
+  <div style="background: #EFF6F0; border-radius: 44px; padding: 40px; margin-bottom: 30px;">
+    <h2>Module 1: Understanding Politics and Governance</h2>
+    <p><strong>Keywords:</strong> Politics, Governance, Authority, Government, Society</p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0;">
+      <span style="background: white; padding: 4px 18px; border-radius: 40px;">Politics – decisions in society</span>
+      <span style="background: white; padding: 4px 18px; border-radius: 40px;">Governance – managing a country</span>
+      <span style="background: white; padding: 4px 18px; border-radius: 40px;">Authority – legitimate power</span>
+    </div>
+    <p>Politics involves resource allocation and collective decision-making. Governance emphasizes processes, accountability, and citizen participation. Effective governance relies on rule of law and transparency.</p>
+    <a href="#" class="btn">Continue Module Preview</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px;">
+      <div><h3 style="color:white;">Readocracy</h3><p>Educational Learning Platform for HUMSS Students</p></div>
+      <div><strong>Explore</strong><br>Politics and Governance<br>Power and Authority<br>Philippine Government<br>Study Modules</div>
+      <div><strong>Resources</strong><br>Political Vocabulary<br>Spelling Practice<br>Word Scramble<br>Government Leaders</div>
+      <div><strong>Legal</strong><br>© 2026 Readocracy<br>All rights reserved</div>
+    </div>
+    <hr style="margin: 28px 0; border-color:#3F5E58;">
+    <p style="text-align: center;">2026 Readocracy. Guided learning for HUMSS – Read. Understand. Participate.</p>
+  </div>
+</footer>
+
+<script>
+  // -------------------- QUIZ (8 questions) --------------------
+  const quizData = [
+    { question: "What is the primary focus of politics according to the DepEd module?", options: ["Only elections and voting", "Decision-making that affects groups of people", "International relations only", "Business management"], correct: 1 },
+    { question: "Which principle is NOT part of good governance?", options: ["Transparency", "Accountability", "Autocracy", "Participation"], correct: 2 },
+    { question: "Governance involves:", options: ["Only government officials", "Citizens, private sector, and civil society", "Foreign entities only", "Judicial branch only"], correct: 1 },
+    { question: "What does 'rule of law' mean?", options: ["Leaders are above the law", "Everyone is subject to the law", "Only citizens follow laws", "Laws can be ignored by officials"], correct: 1 },
+    { question: "Which branch of Philippine government creates laws?", options: ["Executive", "Judicial", "Legislative", "Constitutional Commissions"], correct: 2 },
+    { question: "What is a key role of citizens in governance?", options: ["Only paying taxes", "Holding leaders accountable and participating", "Obeying blindly", "Running for all positions"], correct: 1 },
+    { question: "Politics matters because it shapes:", options: ["Only foreign policy", "Education, healthcare, and resource distribution", "Entertainment industry", "Religious practices"], correct: 1 },
+    { question: "The 1987 Philippine Constitution establishes the country as:", options: ["Monarchy", "Democratic and Republican State", "Authoritarian regime", "Theocratic state"], correct: 1 }
+  ];
+  
+  let quizAnswers = new Array(quizData.length).fill(null);
+  function renderQuiz() {
+    const quizArea = document.getElementById('quizArea');
+    quizArea.innerHTML = '';
+    quizData.forEach((item, idx) => {
+      const qDiv = document.createElement('div');
+      qDiv.style.marginBottom = '24px';
+      qDiv.innerHTML = `<strong>${idx+1}. ${item.question}</strong><div style="margin-top: 8px;" id="q-${idx}"></div>`;
+      const optionsDiv = qDiv.querySelector(`#q-${idx}`);
+      item.options.forEach((opt, optIdx) => {
+        const optLabel = document.createElement('div');
+        optLabel.className = 'quiz-option';
+        optLabel.textContent = opt;
+        optLabel.dataset.qIdx = idx;
+        optLabel.dataset.optVal = optIdx;
+        if (quizAnswers[idx] === optIdx) optLabel.classList.add('selected');
+        optLabel.addEventListener('click', () => {
+          document.querySelectorAll(`#q-${idx} .quiz-option`).forEach(el => el.classList.remove('selected'));
+          optLabel.classList.add('selected');
+          quizAnswers[idx] = optIdx;
+        });
+        optionsDiv.appendChild(optLabel);
+      });
+      quizArea.appendChild(qDiv);
+    });
+  }
+  renderQuiz();
+  document.getElementById('submitQuiz').addEventListener('click', () => {
+    let score = 0;
+    quizAnswers.forEach((ans, idx) => { if (ans === quizData[idx].correct) score++; });
+    const feedbackDiv = document.getElementById('quizFeedback');
+    feedbackDiv.innerHTML = `<i class="fas fa-chart-line"></i> Your score: ${score} / ${quizData.length}. ${score === quizData.length ? 'Excellent understanding!' : 'Review the module and try again.'}`;
+    if (score === quizData.length) feedbackDiv.style.color = '#2B7A62';
+    else feedbackDiv.style.color = '#B6562C';
+  });
+
+  // -------------------- WORD SCRAMBLE GAME --------------------
+  const terms = [
+    { original: "POLITICS", scrambled: "COILPTSI" },
+    { original: "GOVERNANCE", scrambled: "NECVORGNAE" },
+    { original: "DEMOCRACY", scrambled: "CYDOCERAM" },
+    { original: "CONSTITUTION", scrambled: "TINOSUTTCOIN" },
+    { original: "SENATE", scrambled: "ATEENS" },
+    { original: "EXECUTIVE", scrambled: "VECUITEXE" }
+  ];
+  let currentScrambleIndex = 0;
+  let scrambleScore = 0;
+  const totalScramble = terms.length;
+  document.getElementById('totalScrambleCount').innerText = totalScramble;
+  function loadScramble() {
+    document.getElementById('scrambledWordDisplay').innerText = terms[currentScrambleIndex].scrambled;
+    document.getElementById('scrambleInput').value = '';
+    document.getElementById('scrambleMessage').innerHTML = '';
+  }
+  function updateScoreDisplay() { document.getElementById('scrambleScore').innerText = scrambleScore; }
+  document.getElementById('checkScramble').addEventListener('click', () => {
+    const userAnswer = document.getElementById('scrambleInput').value.trim().toUpperCase();
+    const correct = terms[currentScrambleIndex].original;
+    if (userAnswer === correct) {
+      if (!terms[currentScrambleIndex].guessed) {
+        terms[currentScrambleIndex].guessed = true;
+        scrambleScore++;
+        updateScoreDisplay();
+        document.getElementById('scrambleMessage').innerHTML = '<i class="fas fa-check-circle"></i> Correct! Well done.';
+        document.getElementById('scrambleMessage').style.color = '#2B7A62';
+      } else {
+        document.getElementById('scrambleMessage').innerHTML = 'Already answered correctly. Move to next term.';
+      }
+    } else {
+      document.getElementById('scrambleMessage').innerHTML = `<i class="fas fa-times-circle"></i> Incorrect. The correct answer is ${correct}.`;
+      document.getElementById('scrambleMessage').style.color = '#C0392B';
+    }
+  });
+  document.getElementById('nextScramble').addEventListener('click', () => {
+    currentScrambleIndex = (currentScrambleIndex + 1) % totalScramble;
+    loadScramble();
+    document.getElementById('scrambleMessage').innerHTML = '';
+  });
+  loadScramble();
+  updateScoreDisplay();
+
+  // -------------------- VOCABULARY BUILDER (Definition matching) --------------------
+  const vocabItems = [
+    { term: "Politics", definition: "The process of making collective decisions and allocating resources in society." },
+    { term: "Governance", definition: "The exercise of economic, political, and administrative authority to manage a country's affairs." },
+    { term: "Authority", definition: "Legitimate power that is recognized by society and institutions." },
+    { term: "Accountability", definition: "The obligation of public officials to report on their actions and accept responsibility." },
+    { term: "Transparency", definition: "Openness in government processes, allowing public scrutiny." },
+    { term: "Constitution", definition: "The fundamental legal document that establishes the framework of government and rights." }
+  ];
+  let currentVocabIndex = 0;
+  let vocabProgress = 0;
+  const totalVocab = vocabItems.length;
+  document.getElementById('totalVocabCount').innerText = totalVocab;
+  function loadVocabItem() {
+    const current = vocabItems[currentVocabIndex];
+    document.getElementById('vocabDefinition').innerHTML = `<i class="fas fa-quote-left"></i> ${current.definition}`;
+    const optionsDiv = document.getElementById('vocabOptions');
+    optionsDiv.innerHTML = '';
+    const allTerms = vocabItems.map(v => v.term);
+    const correctTerm = current.term;
+    const otherTerms = allTerms.filter(t => t !== correctTerm);
+    const shuffledOptions = [correctTerm, ...otherTerms.slice(0,3)].sort(() => Math.random() - 0.5);
+    shuffledOptions.forEach(opt => {
+      const btnOpt = document.createElement('button');
+      btnOpt.textContent = opt;
+      btnOpt.className = 'btn btn-outline';
+      btnOpt.style.margin = '4px';
+      btnOpt.style.padding = '8px 20px';
+      btnOpt.addEventListener('click', () => {
+        if (opt === correctTerm) {
+          if (!vocabItems[currentVocabIndex].completed) {
+            vocabItems[currentVocabIndex].completed = true;
+            vocabProgress++;
+            document.getElementById('vocabProgress').innerText = vocabProgress;
+            document.getElementById('vocabFeedback').innerHTML = '<i class="fas fa-check"></i> Correct! Great job.';
+            document.getElementById('vocabFeedback').style.color = '#2B7A62';
+          } else {
+            document.getElementById('vocabFeedback').innerHTML = 'Already completed. Click Next Term.';
+          }
+        } else {
+          document.getElementById('vocabFeedback').innerHTML = `<i class="fas fa-times"></i> Incorrect. The correct term is "${correctTerm}".`;
+          document.getElementById('vocabFeedback').style.color = '#B6562C';
+        }
+      });
+      optionsDiv.appendChild(btnOpt);
+    });
+  }
+  document.getElementById('nextVocab').addEventListener('click', () => {
+    if (currentVocabIndex + 1 < totalVocab) currentVocabIndex++;
+    else currentVocabIndex = 0;
+    loadVocabItem();
+    document.getElementById('vocabFeedback').innerHTML = '';
+  });
+  loadVocabItem();
+  document.getElementById('vocabProgress').innerText = vocabProgress;
+
+  // placeholder for demo links
+  document.querySelectorAll('a[href="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Full interactive modules and complete learning materials are available in the Readocracy platform.');
+    });
+  });
+</script>
+</body>
+</html>
